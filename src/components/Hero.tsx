@@ -114,7 +114,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-[100dvh] flex items-center pt-24 pb-16 sm:pt-28 sm:pb-20 px-4 sm:px-6 lg:px-10 overflow-hidden"
+      className="relative min-h-[100dvh] flex items-center pt-24 pb-12 sm:pt-24 sm:pb-14 px-4 sm:px-6 lg:px-10 overflow-hidden"
     >
       {/* Background architectural grid, animated canvas pulses & drifting aurora */}
       <div
@@ -174,7 +174,7 @@ export function Hero() {
                   </AnimatePresence>
                 </div>
               </div>
-              <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] font-bold tracking-[-0.025em] leading-[1.1] sm:leading-[1.08] text-white overflow-hidden">
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.15rem] xl:text-[3.5rem] font-bold tracking-[-0.025em] leading-[1.1] sm:leading-[1.08] text-white overflow-hidden">
                 <motion.span
                   initial={prefersReducedMotion ? undefined : { y: '100%', opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
@@ -191,7 +191,7 @@ export function Hero() {
 
             <motion.p
               variants={itemVariants}
-              className="mt-6 max-w-2xl text-base sm:text-lg xl:text-xl leading-relaxed text-zinc-300/90"
+              className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-zinc-300/90"
             >
               {PROFILE.subHeadline}
             </motion.p>
@@ -199,7 +199,7 @@ export function Hero() {
             {/* Primary & Secondary CTAs */}
             <motion.div
               variants={itemVariants}
-              className="mt-8 sm:mt-9 flex flex-wrap items-center gap-3 sm:gap-3.5"
+              className="mt-7 flex flex-wrap items-center gap-3 sm:gap-3.5"
             >
               <MagneticButton
                 href="#projects"
@@ -379,7 +379,7 @@ export function Hero() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.75, duration: 0.5 }}
           aria-label="Scroll to About section"
-          className="hidden lg:inline-flex items-center gap-2 mt-14 font-mono text-xs text-zinc-500 hover:text-zinc-300 transition-colors"
+          className="hidden lg:inline-flex items-center gap-2 mt-10 font-mono text-xs text-zinc-500 hover:text-zinc-300 transition-colors"
         >
           <motion.span
             animate={prefersReducedMotion ? undefined : { y: [0, 4, 0] }}
