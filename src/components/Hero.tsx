@@ -30,10 +30,10 @@ const CONSOLE_TABS = [
     icon: Layers,
     title: 'Backend & Real-Time Architecture',
     lines: [
-      { key: 'runtime', val: 'Node.js · Express 5 · FastAPI · Flask' },
+      { key: 'runtime', val: 'Node.js · Express 5 · Python · REST APIs' },
       { key: 'realtime', val: 'Socket.IO Rooms · Server-Sent Events (SSE) · WebSockets' },
       { key: 'storage', val: 'PostgreSQL 17 · MySQL / TiDB · MongoDB · ChromaDB' },
-      { key: 'security', val: 'JWT · OAuth2 (Google/MS) · AES-256-GCM · RBAC' },
+      { key: 'security', val: 'JWT · AES-256-GCM · RBAC' },
     ],
     footer: '17 modular POS routes · 249k+ local CVE index',
   },

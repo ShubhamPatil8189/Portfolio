@@ -17,13 +17,11 @@ const CATEGORY_ICONS: Record<string, typeof Code> = {
 const MARQUEE_ROW_1 = [
   'Java',
   'Python',
-  'TypeScript',
   'JavaScript',
   'C++',
+  'SQL',
   'Node.js',
   'Express.js',
-  'FastAPI',
-  'Flask',
   'React.js',
   'Tailwind CSS',
 ];

@@ -1,12 +1,9 @@
 export interface ProjectItem {
   id: string;
   title: string;
-  tagline: string;
   category: string;
-  problem: string;
   description: string;
   highlights: string[];
-  technicalDepth: string;
   stack: string[];
   githubUrl: string;
   liveUrl?: string;
@@ -79,8 +76,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: 'languages',
     title: 'Programming Languages',
-    subtitle: 'Systems, backend services, and algorithmic problem solving',
-    skills: ['Java', 'C++', 'Python', 'JavaScript', 'TypeScript', 'SQL', 'Kotlin'],
+    subtitle: 'Systems, backend services, and problem solving',
+    skills: ['Java', 'C++', 'Python', 'JavaScript', 'SQL'],
   },
   {
     id: 'backend',
@@ -89,30 +86,18 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     skills: [
       'Node.js',
       'Express.js',
-      'FastAPI',
-      'Flask',
       'REST APIs',
       'Socket.IO',
       'Server-Sent Events',
       'Prisma',
-      'Sequelize',
-      'JWT & OAuth2',
+      'JWT Auth',
     ],
   },
   {
     id: 'frontend',
-    title: 'Frontend & Mobile',
-    subtitle: 'Interactive interfaces, telemetry dashboards, and native Android',
-    skills: [
-      'React.js',
-      'Vite',
-      'Tailwind CSS',
-      'Framer Motion',
-      'Recharts',
-      'shadcn/ui',
-      'HTML5 & CSS3',
-      'Android (Java/XML)',
-    ],
+    title: 'Frontend Development',
+    subtitle: 'Interactive interfaces, component systems, and dashboards',
+    skills: ['React.js', 'Vite', 'Tailwind CSS', 'Recharts', 'HTML5 & CSS3'],
   },
   {
     id: 'databases',
@@ -138,19 +123,14 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: 'devops',
     title: 'Developer Tools & DevOps',
-    subtitle: 'Containerization, CI/CD pipelines, testing, and observability',
+    subtitle: 'Containerization, CI/CD pipelines, and cloud deployment',
     skills: [
       'Docker',
-      'GitHub Actions',
-      'Jenkins',
       'Kubernetes',
-      'Terraform',
-      'Ansible',
-      'Prometheus',
-      'Grafana',
+      'Jenkins',
+      'GitHub Actions',
       'Git & GitHub',
       'Postman',
-      'Playwright',
       'Vercel & Render',
     ],
   },
@@ -160,29 +140,23 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
   {
     id: 'sage',
     title: 'SAGE — Software Supply Chain Risk Analyzer',
-    tagline: 'Open-source Software Composition Analysis (SCA) & transitive CVE dependency graph',
     category: 'Security Engineering · Full-Stack',
     badge: 'Flagship · MindSpark ’26',
-    problem:
-      'Modern codebases pull in dozens of unseen transitive dependencies carrying severe CVEs, while live vulnerability API lookups create latency bottlenecks during CI/CD and local audits.',
     description:
-      'Parses package.json, package-lock.json, requirements.txt, and pom.xml across npm, PyPI, and Maven, resolving transitive dependency trees up to 3 levels deep against a local PostgreSQL cache of 249k+ OSV vulnerabilities.',
+      'Scans npm, PyPI, and Maven manifests up to 3 levels deep against a local PostgreSQL cache of 249k+ OSV vulnerabilities to surface CVE risks without slow live API lookups.',
     highlights: [
-      'Local PostgreSQL CVE cache (249k+ vulnerabilities) with 5-minute OSV delta sync & NVD CVSS enrichment (~5ms warm lookups)',
-      'EPSS exploitation probability scoring + CISA Known Exploited Vulnerabilities (KEV) prioritization',
-      'Custom interactive SVG dependency graph (pan, zoom, severity filtering) built without external graph libraries',
-      'Composite 0–100 logarithmic-decay risk scoring, ReportLab PDF reports, CSV exports, and 40 Playwright E2E tests',
+      'Local PostgreSQL CVE cache with 5-minute OSV delta sync & NVD CVSS enrichment',
+      'EPSS exploitation probability scoring & CISA KEV prioritization',
+      'Custom interactive SVG dependency graph + ReportLab PDF & CSV exports',
     ],
-    technicalDepth:
-      'Replaced slow per-package API calls with a DB-first OSV cache, deterministic transaction snapshots, and depth-aware mediation rules for npm/PyPI/Maven trees.',
-    stack: ['Python 3.12', 'Flask 3.1', 'PostgreSQL 17', 'React 19', 'ReportLab', 'Playwright', 'OSV / NVD / EPSS'],
+    stack: ['Python 3.12', 'PostgreSQL 17', 'React 19', 'ReportLab', 'OSV / NVD / EPSS'],
     githubUrl: 'https://github.com/ShubhamPatil8189/Software-Supply-Chain-Risk-Analyzer',
     previewType: 'sage',
     screenshots: [
       {
         label: 'Security Report',
         src: '/projects/sage-results.png',
-        caption: 'Risk score breakdown, EPSS exploitation telemetry, and direct vs. transitive CVE path attribution.',
+        caption: 'Risk score breakdown, EPSS exploitation telemetry, and direct vs. transitive CVE attribution.',
       },
       {
         label: 'Dependency Graph',
@@ -192,7 +166,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       {
         label: 'Manifest Scanner',
         src: '/projects/sage-scanner.png',
-        caption: 'Zero-storage manifest analyzer supporting npm, PyPI, and Maven with mediation rule diagnostics.',
+        caption: 'Zero-storage manifest analyzer supporting npm, PyPI, and Maven.',
       },
       {
         label: 'Landing View',
@@ -204,22 +178,16 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
   {
     id: 'finsense',
     title: 'FinSense — Personal Financial Assistant',
-    tagline: 'Behavioral finance telemetry, 24-month Financial Twin simulations, and Gemini 2.5 Flash insights',
     category: 'FinTech · Full-Stack · MERN',
     badge: 'Live Deployment',
-    problem:
-      'Conventional expense trackers log what you bought without explaining why—missing mood-driven impulse spending, forgotten recurring subscriptions, and multi-month cashflow impact.',
     description:
-      'A full-stack behavioral wealth assistant that links spending habits with mood context, simulates 3 to 24-month financial futures, detects subscription waste, and settles group splits cleanly.',
+      'Full-stack personal finance platform powered by Gemini 2.5 Flash that connects spending habits with mood context, projects future cashflow, and simplifies group splits.',
     highlights: [
-      'Spend DNA Engine classifying spending personas and correlating purchases with emotional triggers',
-      'Financial Twin Simulator running 3–24 month "what-if" cashflow and goal projections',
-      'Automated Waste & Subscription Scanner detecting unused recurring charges and same-day duplicate bills',
-      'Optimized Group Settlement Engine minimizing total peer-to-peer transactions needed to square balances',
+      'Spend DNA profiling & mood-tagged impulse spending analysis',
+      'Financial Twin simulator for 3–24 month cashflow projections',
+      'Subscription waste scanner & minimum-transaction group settlement engine',
     ],
-    technicalDepth:
-      'Combines structured financial aggregation services in Express 5 / MongoDB with Google Gemini 2.5 Flash contextual nudges and Nodemailer OTP verification.',
-    stack: ['React 18', 'TypeScript', 'Tailwind CSS', 'Recharts', 'Node.js', 'Express 5', 'MongoDB', 'Gemini 2.5 Flash'],
+    stack: ['React 18', 'Tailwind CSS', 'Recharts', 'Node.js', 'Express 5', 'MongoDB', 'Gemini 2.5 Flash'],
     githubUrl: 'https://github.com/ShubhamPatil8189/FinSense',
     liveUrl: 'https://fin-sense-tau.vercel.app',
     previewType: 'finsense',
@@ -227,66 +195,48 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
   {
     id: 'log-agent',
     title: 'Production Log Investigation Agent',
-    tagline: 'ML anomaly detection, DBSCAN incident correlation, and a 5-node LangGraph RCA workflow',
     category: 'Observability · ML Pipelines',
     badge: 'LangGraph + ML',
-    problem:
-      'During production incidents, engineers waste critical MTTR manually grepping across heterogeneous log formats to separate burst anomalies from background noise.',
     description:
-      'An end-to-end log intelligence platform that ingests multi-format logs, surfaces statistical anomalies via Isolation Forest, clusters correlated events with DBSCAN, and synthesizes Root Cause Analysis via LangGraph.',
+      'Log intelligence platform that parses multi-format production logs, detects bursts using Isolation Forest, clusters incidents with DBSCAN, and produces Root Cause Analysis via LangGraph.',
     highlights: [
-      'Multi-format log parser supporting JSON, Syslog, Apache/Nginx, and standard/unstructured log streams',
-      'Isolation Forest anomaly detection paired with MiniLM-L6-v2 sentence embeddings and DBSCAN clustering',
-      'ChromaDB vector retrieval for historical incident matching fed into a 5-node LangGraph RCA reasoning loop',
-      'Real-time FastAPI WebSocket pipeline progress streaming (/ws/progress) with Docker Compose orchestration',
+      'Parses JSON, Syslog, Apache/Nginx, and unstructured logs',
+      'Isolation Forest anomaly detection, MiniLM embeddings, and DBSCAN clustering',
+      'ChromaDB incident lookup + 5-node LangGraph RCA workflow over WebSockets',
     ],
-    technicalDepth:
-      'Bridges classical unsupervised ML (Scikit-learn Isolation Forest + time-window DBSCAN) with semantic vector search and configurable Ollama / OpenAI agentic reasoning.',
-    stack: ['Python', 'FastAPI', 'LangGraph', 'LangChain', 'Scikit-learn', 'ChromaDB', 'MongoDB', 'React 19', 'Docker'],
+    stack: ['Python', 'LangGraph', 'LangChain', 'Scikit-learn', 'ChromaDB', 'MongoDB', 'React 19', 'Docker'],
     githubUrl: 'https://github.com/ShubhamPatil8189/Production_Log_Investigation_Agent',
     previewType: 'log-agent',
   },
   {
     id: 'pos-cafe',
     title: 'POS for Cafe — Real-Time Restaurant Suite',
-    tagline: 'Multi-interface Socket.IO synchronization across Cashier POS, Kitchen Display, and Customer View',
     category: 'Real-Time Systems · Full-Stack',
     badge: 'Odoo Hackathon Finalist',
-    problem:
-      'High-volume cafes lose order accuracy and speed when cashier terminals, kitchen prep queues, QR self-ordering tables, and customer displays run out of sync.',
     description:
-      'Built in an Odoo-inspired modular architecture across 17 REST API route groups, synchronizing front-of-house cashiers, kitchen tickets, live table floor plans, and customer displays over WebSockets.',
+      'Modular cafe POS platform across 17 REST API route groups that keeps Cashier terminals, Kitchen Displays, Table QR orders, and Customer screens synchronized in real time.',
     highlights: [
-      '17 modular REST API route groups covering categories, variants, floors, tables, sessions, orders, and reporting',
-      'Socket.IO live synchronization across 3 core interfaces: Cashier Terminal, Kitchen Display (KDS), and Customer Display (CFD)',
-      'Interactive floor plan with live status tracking and an automated background release worker for expired QR sessions',
-      'Dynamic UPI QR generation, Razorpay SDK signature verification, and automated PDFKit / ExcelJS financial exports',
+      'Socket.IO sync across Cashier POS, Kitchen Display (KDS), and Customer Display (CFD)',
+      'Live table floor plan with auto-release worker for expired QR sessions',
+      'Razorpay & dynamic UPI QR payments plus PDFKit / ExcelJS reports',
     ],
-    technicalDepth:
-      'Models complex relational order/variant lifecycles with Prisma + MySQL/TiDB Cloud SSL pools while keeping ticket state transitions sub-second via dedicated Socket.IO rooms.',
-    stack: ['React 19', 'Tailwind v4', 'Framer Motion', 'Node.js', 'Express 5', 'Prisma', 'MySQL / TiDB', 'Socket.IO', 'Razorpay'],
+    stack: ['React 19', 'Tailwind v4', 'Node.js', 'Express 5', 'Prisma', 'MySQL / TiDB', 'Socket.IO', 'Razorpay'],
     githubUrl: 'https://github.com/ShubhamPatil8189/POS-Cafe---Odoo',
     previewType: 'pos-cafe',
   },
   {
     id: 'inbox-iq',
     title: 'InBox_IQ — Unified Smart Inbox',
-    tagline: 'Gmail + Outlook OAuth2 aggregation with SSE streaming, smart urgency triage, and task extraction',
     category: 'Cloud & Productivity · Backend',
     badge: 'Live · AWS Cloud Club',
-    problem:
-      'Important deadlines and client threads get buried when messages are fragmented across separate Gmail and Microsoft Outlook inboxes.',
     description:
-      'Consolidates Google Gmail and Microsoft Outlook accounts into a single real-time inbox that classifies urgency, extracts meetings and action items, drafts tone-matched replies, and auto-cleans low-priority clutter.',
+      'Connects Gmail and Microsoft Outlook accounts into one real-time inbox that prioritizes urgent threads, extracts deadlines, and drafts tone-matched replies.',
     highlights: [
-      'Dual OAuth2 integration (Google Gmail API + Microsoft Graph API) with AES-256-GCM encrypted token storage',
-      'Automated prioritization tagging threads as URGENT, IMPORTANT, NORMAL, or LOW with concise decision explanations',
-      'Automatic extraction of deadlines and meeting invites plus tone-customizable smart reply drafting',
-      'Live Server-Sent Events (SSE) stream, custom sender/keyword override rules, and automated retention cleanup',
+      'Google & Microsoft account sync with AES-256-GCM encrypted token storage',
+      'Automated urgency triage (URGENT / IMPORTANT / NORMAL / LOW) & task extraction',
+      'Live Server-Sent Events (SSE) updates & custom sender/keyword rules',
     ],
-    technicalDepth:
-      'Maintains multi-provider OAuth token refresh lifecycles securely in MySQL/Sequelize while pushing priority classification updates to the React UI over persistent SSE streams.',
-    stack: ['React 19', 'Tailwind CSS', 'Node.js', 'Express 5', 'Sequelize', 'MySQL', 'Gmail API', 'Microsoft Graph', 'SSE'],
+    stack: ['React 19', 'Tailwind CSS', 'Node.js', 'Express 5', 'MySQL', 'Gmail API', 'Microsoft Graph', 'SSE'],
     githubUrl: 'https://github.com/ShubhamPatil8189/Unified-Smart-Inbox',
     liveUrl: 'https://unifiedbox.vercel.app',
     previewType: 'inbox-iq',
@@ -302,11 +252,11 @@ export const EXPERIENCES: ExperienceItem[] = [
     summary:
       'Engineered a Smart Inbox (InBox_IQ) consolidating messages across Gmail APIs and multi-platform accounts into a unified productivity workflow.',
     contributions: [
-      'Built end-to-end Gmail API OAuth2 integration and multi-account synchronization pipelines to centralize fragmented email threads.',
+      'Built end-to-end Gmail API integration and multi-account synchronization pipelines to centralize fragmented email threads.',
       'Implemented automated urgency and importance classification to automatically surface critical communications and accelerate response times.',
       'Designed real-time Server-Sent Events (SSE) delivery and automated task extraction from unstructured email bodies.',
     ],
-    technologies: ['React.js', 'Node.js', 'Express.js', 'Gmail API', 'OAuth2', 'SSE', 'LLM Classification'],
+    technologies: ['React.js', 'Node.js', 'Express.js', 'Gmail API', 'SSE', 'LLM Classification'],
   },
   {
     role: 'Android Development Intern',
@@ -383,13 +333,13 @@ export const VERIFIED_REPO_HIGHLIGHTS: Record<string, string> = {
   'Software-Supply-Chain-Risk-Analyzer':
     'Open-source SCA tool scanning npm, PyPI & Maven manifests against a 249k+ OSV CVE cache with EPSS/KEV scoring and SVG dependency graphs.',
   Production_Log_Investigation_Agent:
-    'FastAPI + LangGraph production log investigator using Isolation Forest anomaly detection, MiniLM embeddings, DBSCAN correlation, and ChromaDB.',
+    'Python + LangGraph production log investigator using Isolation Forest anomaly detection, MiniLM embeddings, DBSCAN correlation, and ChromaDB.',
   FinSense:
     'Personal finance assistant built with MERN + Gemini 2.5 Flash featuring Spend DNA, 3–24 month Financial Twin simulation, and group settlements.',
   'POS-Cafe---Odoo':
     'Odoo-inspired Cafe POS with 17 REST route groups, Socket.IO sync across Cashier/KDS/CFD, Razorpay payments, and PDF/Excel exports.',
   'Unified-Smart-Inbox':
-    'InBox_IQ unifying Gmail & Outlook via OAuth2 with automated urgency prioritization, task extraction, tone-aware replies, and SSE live updates.',
+    'InBox_IQ unifying Gmail & Outlook with automated urgency prioritization, task extraction, tone-aware replies, and SSE live updates.',
   'Civic-Voice':
     'Full-stack civic governance & scheme discovery platform with React, Node.js, and Python translation tooling.',
   'Ingredisense-':
@@ -397,7 +347,7 @@ export const VERIFIED_REPO_HIGHLIGHTS: Record<string, string> = {
   ExpenseManager:
     'Native Kotlin Android expense manager with visual analytics and clean local/mobile workflows.',
   TransparifyNGO:
-    'Full-stack NGO donation and public transparency platform with Razorpay webhooks, verifiable PDF/QR receipts, inventory tracking, and FastAPI analytics for fraud detection, trust scoring, and fund allocation.',
+    'Full-stack NGO donation and public transparency platform with Razorpay webhooks, verifiable PDF/QR receipts, inventory tracking, and Python analytics for fraud detection, trust scoring, and fund allocation.',
 };
 
 export const FALLBACK_GITHUB_REPOS: RepoArchiveFallback[] = [

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Github, Check, Cpu } from 'lucide-react';
+import { ArrowUpRight, Github, Check } from 'lucide-react';
 import { FEATURED_PROJECTS, type ProjectItem } from '../data/portfolioData';
 import { SectionHeading } from './SectionHeading';
 import { TiltCard } from './TiltCard';
@@ -88,21 +88,12 @@ export function Projects() {
                   <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
                     {flagship.title}
                   </h3>
-                  <p className="mt-2.5 text-base text-indigo-200/90 leading-relaxed">
-                    {flagship.tagline}
+                  <p className="mt-3 text-base text-zinc-300 leading-relaxed">
+                    {flagship.description}
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-4">
-                  <div className="font-mono text-xs uppercase tracking-wider text-zinc-500 mb-1.5">
-                    Problem Solved
-                  </div>
-                  <p className="text-sm leading-relaxed text-zinc-300">
-                    {flagship.problem}
-                  </p>
-                </div>
-
-                <ul className="space-y-2.5">
+                <ul className="space-y-2.5 pt-1">
                   {flagship.highlights.map((item) => (
                     <li
                       key={item}
@@ -114,15 +105,7 @@ export function Projects() {
                   ))}
                 </ul>
 
-                <div className="pt-2 border-t border-white/[0.07]">
-                  <div className="flex items-center gap-1.5 font-mono text-xs text-zinc-400 mb-2">
-                    <Cpu className="h-4 w-4 text-indigo-300" />
-                    <span>Engineering Depth</span>
-                  </div>
-                  <p className="text-sm leading-relaxed text-zinc-400">{flagship.technicalDepth}</p>
-                </div>
-
-                <div className="flex flex-wrap gap-2 pt-1">
+                <div className="flex flex-wrap gap-2 pt-2">
                   {flagship.stack.map((tech) => (
                     <span
                       key={tech}
@@ -173,24 +156,14 @@ export function Projects() {
                       <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
                         {project.title}
                       </h3>
-                      <p className="mt-2 text-base text-zinc-400 leading-relaxed">
+                      <p className="mt-2.5 text-base text-zinc-300 leading-relaxed">
                         {project.description}
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
-                      <span className="font-mono text-xs uppercase tracking-wider text-zinc-500 block mb-1.5">
-                        Problem &amp; Architecture
-                      </span>
-                      <p className="text-sm leading-relaxed text-zinc-300">{project.problem}</p>
-                      <p className="mt-2 text-sm leading-relaxed text-indigo-200/85">
-                        {project.technicalDepth}
-                      </p>
-                    </div>
-
                     <ul className="space-y-2">
-                      {project.highlights.slice(0, 3).map((hl) => (
-                        <li key={hl} className="flex items-start gap-2 text-sm text-zinc-300">
+                      {project.highlights.map((hl) => (
+                        <li key={hl} className="flex items-start gap-2 text-sm text-zinc-400">
                           <Check className="h-4 w-4 text-indigo-400 shrink-0 mt-0.5" />
                           <span>{hl}</span>
                         </li>

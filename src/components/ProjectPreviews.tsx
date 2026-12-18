@@ -389,7 +389,7 @@ export function LogAgentPreview() {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] px-4 py-2.5 bg-white/[0.02]">
         <div className="flex items-center gap-2 font-mono text-xs text-indigo-300">
           <Activity className="h-4 w-4 animate-pulse" />
-          <span>FastAPI + LangGraph RCA Pipeline</span>
+          <span>LangGraph RCA Pipeline</span>
         </div>
         <span className="font-mono text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded px-2 py-0.5">
           WS /progress
@@ -611,7 +611,7 @@ export function InboxIQPreview() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-65" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
           </span>
-          AES-256-GCM OAuth2
+          AES-256-GCM Encrypted
         </span>
       </div>
 
